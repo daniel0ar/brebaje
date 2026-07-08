@@ -3,10 +3,10 @@ import { Column, DataType, Model, Table, BelongsTo, HasMany } from 'sequelize-ty
 import { CircuitTimeoutType } from 'src/types/enums';
 import { Ceremony } from 'src/ceremonies/ceremony.model';
 import { Contribution } from 'src/contributions/contribution.model';
-import { CircuitArtifactsType, CircuitVerificationType } from 'src/types/declarations';
+
 export interface CircuitAttributes {
   ceremonyId: number;
-  id: number;
+  id?: number;
   name: string;
   timeoutMechanismType: CircuitTimeoutType;
   dynamicThreshold?: number;
@@ -21,11 +21,11 @@ export interface CircuitAttributes {
   completedContributions: number;
   failedContributions: number;
   currentContributor?: number;
-  contributors?: number[];
+  contributors?: object;
   compiler?: object;
   template?: object;
-  verification: CircuitVerificationType;
-  artifacts: CircuitArtifactsType;
+  verification: object;
+  artifacts: object;
   metadata?: object;
   files?: object;
 }
@@ -33,6 +33,8 @@ export interface CircuitAttributes {
 export type CircuitPk = 'id';
 export type CircuitId = Circuit[CircuitPk];
 export type CircuitOptionalAttributes =
+  | 'id'
+  | 'timeoutMechanismType'
   | 'dynamicThreshold'
   | 'fixedTimeWindow'
   | 'zKeySizeInBytes'
@@ -41,19 +43,18 @@ export type CircuitOptionalAttributes =
   | 'averageContributionComputationTime'
   | 'averageFullContributionTime'
   | 'averageVerifyContributionTime'
+  | 'completedContributions'
+  | 'failedContributions'
   | 'currentContributor'
+  | 'contributors'
   | 'compiler'
   | 'template'
   | 'metadata'
-  | 'files'
-  | 'contributors';
+  | 'files';
 export type CircuitCreationAttributes = Optional<CircuitAttributes, CircuitOptionalAttributes>;
 
 @Table({ tableName: 'circuits' })
 export class Circuit extends Model implements CircuitAttributes {
-  declare createdAt: Date;
-  declare updatedAt: Date;
-
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
@@ -66,7 +67,7 @@ export class Circuit extends Model implements CircuitAttributes {
     autoIncrement: true,
     allowNull: false,
   })
-  declare id: number;
+  declare id?: number;
 
   @Column({
     type: DataType.STRING,
@@ -138,14 +139,12 @@ export class Circuit extends Model implements CircuitAttributes {
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
-    defaultValue: 0,
   })
   declare completedContributions: number;
 
   @Column({
     type: DataType.INTEGER,
     allowNull: false,
-    defaultValue: 0,
   })
   declare failedContributions: number;
 
@@ -160,7 +159,7 @@ export class Circuit extends Model implements CircuitAttributes {
     allowNull: true,
     comment: 'Array of participant contributors ids',
   })
-  declare contributors?: number[];
+  declare contributors?: object;
 
   @Column({
     type: DataType.JSON,
@@ -178,13 +177,13 @@ export class Circuit extends Model implements CircuitAttributes {
     type: DataType.JSON,
     allowNull: false,
   })
-  declare verification: CircuitVerificationType;
+  declare verification: object;
 
   @Column({
     type: DataType.JSON,
     allowNull: false,
   })
-  declare artifacts: CircuitArtifactsType;
+  declare artifacts: object;
 
   @Column({
     type: DataType.JSON,

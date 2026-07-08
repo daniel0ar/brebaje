@@ -43,9 +43,10 @@ export class CeremoniesService {
     }
   }
 
-  async findAll() {
+  async findAll(state?: CeremonyState) {
     try {
-      return await this.ceremonyModel.findAll();
+      const where = state ? { state } : {};
+      return await this.ceremonyModel.findAll({ where });
     } catch (error) {
       this.handleErrors(error as Error);
     }

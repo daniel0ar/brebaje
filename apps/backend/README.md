@@ -22,6 +22,11 @@ $ cd node_modules/sqlite3/ && pnpm rebuild & cd ../..
 ## Compile and run the project
 
 ```bash
+
+# build the project first (from root)
+$ cd ../../
+$ pnpm build
+
 # development
 $ pnpm run start
 

@@ -1,5 +1,23 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards } from '@nestjs/common';
-import { ApiTags, ApiOperation, ApiResponse, ApiParam, ApiBearerAuth } from '@nestjs/swagger';
+import {
+  Controller,
+  Get,
+  Post,
+  Body,
+  Patch,
+  Param,
+  Delete,
+  UseGuards,
+  Query,
+} from '@nestjs/common';
+import {
+  ApiTags,
+  ApiOperation,
+  ApiResponse,
+  ApiParam,
+  ApiQuery,
+  ApiBearerAuth,
+} from '@nestjs/swagger';
+import { CeremonyState } from 'src/types/enums';
 import { Ceremony } from './ceremony.model';
 import { CeremoniesService } from './ceremonies.service';
 import { CreateCeremonyDto } from './dto/create-ceremony.dto';
@@ -30,9 +48,10 @@ export class CeremoniesController {
 
   @Get()
   @ApiOperation({ summary: 'Find all ceremonies' })
+  @ApiQuery({ name: 'state', enum: CeremonyState, required: false })
   @ApiResponse({ status: 200, description: 'Return all ceremonies.', type: [Ceremony] })
-  findAll() {
-    return this.ceremoniesService.findAll();
+  findAll(@Query('state') state?: CeremonyState) {
+    return this.ceremoniesService.findAll(state);
   }
 
   @Get(':id')

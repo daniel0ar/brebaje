@@ -46,10 +46,9 @@ export const CeremoniesSection = () => {
               >
                 <CeremonyCard
                   key={ceremony.id}
-                  title={ceremony.title}
-                  description={ceremony.description}
-                  startDate={ceremony.startDate}
-                  endDate={ceremony.endDate}
+                  title={ceremony.description}
+                  startDate={new Date(ceremony.start_date)}
+                  endDate={new Date(ceremony.end_date)}
                   isActive
                 />
               </Link>
@@ -71,10 +70,9 @@ export const CeremoniesSection = () => {
                 >
                   <CeremonyCard
                     key={ceremony.id}
-                    title={ceremony.title}
-                    description={ceremony.description}
-                    startDate={ceremony.startDate}
-                    endDate={ceremony.endDate}
+                    title={ceremony.description}
+                    startDate={new Date(ceremony.start_date)}
+                    endDate={new Date(ceremony.end_date)}
                     isActive={false}
                   />
                 </Link>

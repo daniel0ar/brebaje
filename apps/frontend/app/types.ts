@@ -1,8 +1,11 @@
 export interface Ceremony {
-  id: string | number;
-  title: string;
+  id: number;
+  projectId: number;
   description?: string;
-  startDate?: string;
-  endDate?: string;
-  isActive?: boolean;
+  type: string;
+  state: string;
+  start_date: number;
+  end_date: number;
+  penalty: number;
+  authProviders: object;
 }

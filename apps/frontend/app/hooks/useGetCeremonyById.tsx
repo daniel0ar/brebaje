@@ -1,13 +1,10 @@
-import { ceremonies } from "@/mocks/ceremonies.mocks";
 import { useQuery } from "@tanstack/react-query";
+import { ceremoniesApi } from "../lib/api/ceremonies";
 
 export const useGetCeremonyById = (id: string) => {
   return useQuery({
     queryKey: ["ceremony", id],
-    queryFn: () => {
-      const ceremony = ceremonies.find((c: any) => c.id === Number(id));
-
-      return ceremony;
-    },
+    queryFn: () => ceremoniesApi.findOne(Number(id)),
+    enabled: !!id,
   });
 };

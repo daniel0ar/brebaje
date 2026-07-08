@@ -7,8 +7,6 @@ import { Chip } from "@/app/components/ui/Chip";
 import { Tabs } from "@/app/components/ui/Tabs";
 import Image from "next/image";
 import { useParams } from "next/navigation";
-// import { ceremonies } from "@/mocks/ceremonies.mocks";
-// import { useMemo } from "react";
 import { CeremonyDate } from "@/app/components/CeremonyDate";
 import { Button } from "@/app/components/ui/Button";
 import { LiveStatsSection } from "@/app/sections/ceremonies/LiveStatsSection";
@@ -65,7 +63,7 @@ export default function ProjectPage() {
       <div className="flex flex-col gap-[60px]">
         <div className="flex flex-col col gap-6">
           <div className="flex items-center justify-between">
-            {ceremony?.isActive ? (
+            {ceremony?.state === "OPENED" ? (
               <Chip
                 withDot
                 dotColor="green"
@@ -76,20 +74,19 @@ export default function ProjectPage() {
               <Chip variant="gray">Closed</Chip>
             )}
             <CeremonyDate
-              startDate={ceremony?.startDate}
-              endDate={ceremony?.endDate}
+              startDate={
+                ceremony?.start_date ? new Date(ceremony.start_date) : undefined
+              }
+              endDate={
+                ceremony?.end_date ? new Date(ceremony.end_date) : undefined
+              }
             />
           </div>
           <div className="flex flex-col gap-5">
             <h1 className="text-black text-4xl leading-[50px] font-medium">
-              {ceremony?.title}
+              {ceremony?.description}
             </h1>
             <div className="flex flex-col">
-              {ceremony?.description && (
-                <span className="text-black text-base font-normal">
-                  {ceremony?.description}
-                </span>
-              )}
               <div className="border-b border-black my-5"></div>
               <div className="flex flex-col gap-6 ">
                 <div className="flex flex-col">

@@ -4,7 +4,7 @@ import { Chip } from "./ui/Chip";
 import { CeremonyDate } from "./CeremonyDate";
 
 interface CeremonyCardProps {
-  title: string;
+  title?: string;
   description?: string;
   isActive?: boolean;
   startDate?: string | Date;
